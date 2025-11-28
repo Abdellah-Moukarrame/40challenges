@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      .stylechallange7 {
+        border: 1px solid red;
+        background: #02d1ff;
+      }
+      .stylechallenge8 {
+        font-size: 100px;
+        color: #02d1ff;
+      }
+    </style>
+    challenge1 <br />
+    <p class="challenge1"></p>
+    <hr />
+    challenge2 <br />
+    <ul class="challenge2"></ul>
+    <hr />
+    challenge3 <br />
+    <p class="challenge3"></p>
+    <hr />
+    challenge4 <br />
+    <ul class="challenge4"></ul>
+    <hr />
+    challenge5 <br />
+    <br />
+    <button type="button" onclick="challenge5()">
+      Click to see role of Alice Dupont</button
+    ><br /><br />
+    <hr />
+    challenge6 <br />
+    <br />
+    <div class="challenge6">
+      <input
+        type="text"
+        name=""
+        id=""
+        placeholder="entrer un nom"
+        oninput="challenge6()"
+      />
+      <p class="pchallenge6"></p>
+    </div>
+    <hr />
+    challenge7 <br /><br />
+    <ul class="challenge7"></ul>
+    <hr />
+    challenge8 <br /><br />
+    <p class="challenge8">&#9632;</p>
+    <button class="btn-cube">Click</button>
+    <hr />
+    challenge9 <br /><br />
+    <div class="challenge9"></div>
+    <hr />
+    challenge10 <br /><br />
+    <div class="challenge10">Title will update after 2 seconds...</div>
+    <button type="button" class="btn-rendring">rendering...</button>
+    <hr />
+    challenge11 <br /><br />
+    check the console for results <br />
+    <hr />
+    challenge12 <br />
+    <br />
+    <div class="challenge12"></div>
+    <hr />
+    challenge13 <br /><br />
+    <div class="challenge13"></div>
+    <hr />
+    challenge14 <br /><br />
+    <div class="challenge14"></div>
+    <hr />
+    challenge15 <br /><br />
+    <div class="challenge15"></div>
+    <hr />
+    challenge16 <br /><br />
+    <ul class="challenge16"></ul>
+    <hr />
+    challenge17 <br /><br />
+    <table class="challeng17"></table>
+    <hr />
+    challenge18 <br /><br />
+    <form class="form">
+      <input class="emp-name" type="text" placeholder="employe name" /> <br />
+      <br />
+      <input class="emp-role" type="text" placeholder="employe role" /> <br />
+      <br />
+      <input type="submit" value="Add" />
+    </form>
+    <hr />
+    challenge19 <br /><br />
+    <div class="challenge19"></div>
+    <br />
+    <hr />
+    challenge20 <br /><br />
+    check console for results
+    <br /><br />
+    <hr />
+    challenge21 <br /><br />
+    check console for results
+    <br /><br />
+    <hr />
+    challeng22 <br /><br />
+    /////////////
+    <hr />
+    challeng23 <br /><br />
+    <div class="challeng23"></div>
+    <hr />
+    challeng24 <br /><br />
+    <div class="challeng24"></div>
+    <hr />
+    challenge25<br /><br />
+    <div class="challenge25"></div>
+    <hr>
+    challenge26 <br><br>
+    
+    <input class="inputchallenge26" type="text" placeholder="Search by name or role"> <br>
+    <div class="divchallenge26"></div>
+    <script>
+      const workers = [
+        {
+          id: 1,
+          name: "Alice Dupont",
+          role: "Manager",
+          city: "Paris",
+          salary: 60000,
+          active: true,
+          hireDate: "2023-01-15",
+        },
+        {
+          id: 2,
+          name: "Bob Martin",
+          role: "Developer",
+          city: "Lyon",
+          salary: 55000,
+          active: true,
+          hireDate: "2022-06-10",
+        },
+        {
+          id: 3,
+          name: "Claire Bernard",
+          role: "Designer",
+          city: "Paris",
+          salary: 48000,
+          active: false,
+          hireDate: "2024-02-01",
+        },
+        {
+          id: 4,
+          name: "David Leroy",
+          role: "Developer",
+          city: "Lyon",
+          salary: 52000,
+          active: true,
+          hireDate: "2021-08-20",
+        },
+        {
+          id: 5,
+          name: "Eve Dubois",
+          role: "Manager",
+          city: "Marseille",
+          salary: 62000,
+          active: true,
+          hireDate: "2020-03-05",
+        },
+      ];
+      //////challenge 1
+      const challenge1 = document.querySelector(".challenge1");
+      challenge1.textContent = "le nombres des employees : " + workers.length;
+      //////challenge2
+      const challenge2 = document.querySelector(".challenge2");
+      workers.forEach((worker) => {
+        const li = document.createElement("li");
+        li.textContent = worker.name;
+        challenge2.appendChild(li);
+      });
+      ////////challenge 3
+      const challenge3 = document.querySelector(".challenge3");
+      challenge3.textContent = `Name:${workers[2].name} & Role: ${workers[2].role}`;
+      ///////////challenge4
+      // const challenge4 = document.querySelector("challenge4");
+      // workers.forEach((worker) => {
+      //   const list = document.createElement("li");
+      //   if (worker.active == false) {
+      //     list.textContent = `${worker.name}:Inactive`;
+      //   } else {
+      //     list.textContent = `${worker.name}:Active`;
+      //   }
+      //   challenge4.appendChild(list);
+      // });
+      ////////challenge5
+      function challenge5() {
+        return alert("Le role de Alice Dupont : " + workers[0].role);
+      }
+      ////////challenge6
+      function challenge6() {
+        const pchallenge6 = document.querySelector(".pchallenge6");
+        const inputchallenge6 = document.querySelector("input").value;
+        pchallenge6.textContent = `
+          ${inputchallenge6}
+          `;
+      }
+      ////////challenge7
+      function challenge7() {
+        const ulchallenge7 = document.getElementsByClassName("challenge7")[0];
+        console.log(ulchallenge7);
+
+        workers.forEach((worker) => {
+          const list = document.createElement("li");
+          list.textContent = `${worker.name}`;
+
+          ulchallenge7.appendChild(list);
+          list.addEventListener("click", () => {
+            list.classList.add("stylechallange7");
+          });
+        });
+      }
+      challenge7();
+      ////////challenge8
+      function challenge8() {
+        const btncube = document.querySelector(".btn-cube");
+        const cubechalleng8 = document.querySelector(".challenge8");
+        btncube.addEventListener("click", () => {
+          cubechalleng8.classList.toggle("stylechallenge8");
+        });
+      }
+      challenge8();
+      //////challenge9
+      function challenge9() {
+        const divchallenge9 = document.querySelector(".challenge9");
+        workers.forEach((worker) => {
+          if (worker.city == "Paris") {
+            return (divchallenge9.innerHTML += `<p>${worker.name}</p>`);
+          }
+        });
+      }
+      challenge9();
+      ///////////challenge10
+      const divchallenge10 = document.querySelector(".challenge10");
+      const btnrendring = document.querySelector(".btn-rendring");
+      function challenge10() {
+        divchallenge10.textContent = "✓ Personnel List Updated!";
+      }
+      btnrendring.addEventListener("click", () => {
+        setTimeout(challenge10, 2000);
+      });
+      ////////challenge11
+      function challenge11() {
+        return workers.map((worker) => ({
+          name: worker.name,
+          salary: worker.salary,
+        }));
+      }
+      console.log(challenge11());
+      //////////challenge12
+      function challenge12() {
+        const divchallenge12 = document.querySelector(".challenge12");
+        workers.forEach((worker) => {
+          if (worker.salary > 50000) {
+            return (divchallenge12.innerHTML += `<p>${worker.name}</p>`);
+          }
+        });
+      }
+      challenge12();
+      ////////// challenge13
+      // function challenge13() {
+
+      //   const divchallenge13 =document.querySelector(".challenge13")
+      //   workers.forEach((worker)=>{
+      //     div.innerHTML+=`
+      //     <p class='p'> ${worker.name} </p> <br>
+      //     `
+
+      //   })
+      // }
+      // challenge13()
+
+      ////// challenge14
+
+      function challenge14() {
+        const divchallenge14 = document.querySelector(".challenge14");
+        const total = workers.reduce((accumilater, worker) => {
+          return accumilater + worker.salary;
+        }, 0);
+        divchallenge14.innerHTML = `<p>Total Salary: ${total}</p>`;
+      }
+      challenge14();
+
+      ///////////challenge15
+
+      function challenge15() {
+        const divchallenge15 = document.querySelector(".challenge15");
+        const sortedarraynames = [];
+        workers.forEach((worker) => {
+          sortedarraynames.push(worker.name);
+        });
+        divchallenge15.innerHTML = `${sortedarraynames} `;
+      }
+
+      challenge15();
+      /////////// challenge 16
+
+      function challenge16() {
+        const ulchallenge16 = document.querySelector(".challenge16");
+        workers.forEach((worker) => {
+          const keysofworker = Object.keys(worker);
+          const listkeys = document.createElement("li");
+          listkeys.innerHTML = `${keysofworker}`;
+          ulchallenge16.appendChild(listkeys);
+        });
+      }
+      challenge16();
+      ///////////challeng17
+
+      function challeng17() {
+        const worker = workers[0];
+        const tablechalleng17 = document.querySelector(".challeng17");
+        Object.entries(worker).forEach(([key, value]) => {
+          tablechalleng17.innerHTML += `
+          <tr>
+            <td>${key}</td>  
+            <td>${value}</td>  
+          </tr>
+          `;
+        });
+      }
+      challeng17();
+
+      /////////challenge18
+      function challenge18() {
+        const form = document.querySelector(".form");
+        const empname = document.querySelector(".emp-name");
+        const emprole = document.querySelector(".emp-role");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const formdata = {
+            name: empname.value,
+            role: emprole.value,
+          };
+          workers.push(formdata);
+          console.log(workers);
+        });
+      }
+      challenge18();
+
+      /////// challenge19
+      function challenge19() {
+        const divchallenge19 = document.querySelector(".challenge19");
+        workers.forEach((worker) => {
+          divchallenge19.innerHTML += `
+          <div class='containername' data-id="${worker.id}">
+            <p>${worker.name}</p>
+            <button class='btn-delete' onclick="remove(this)">remove</button>
+          </div>
+        `;
+        });
+      }
+      function remove(element) {
+        let parent = element.parentElement;
+        workers.splice(
+          workers.findIndex((w) => w.id == parent.dataset.id),
+          1
+        );
+        parent.outerHTML = "";
+      }
+      challenge19();
+
+      /////////challenge20
+
+      function challenge20() {
+        const namesworkers = [];
+        workers.forEach((worker) => {
+          namesworkers.push(worker.name);
+        });
+        console.log("challenge20", namesworkers);
+      }
+      challenge20();
+
+      /////////challenge21
+      function challeng21() {
+        workers.forEach((worker) => {
+          worker.salary = worker.salary * 1.1;
+          console.log(worker.name, ":", worker.salary);
+        });
+      }
+      challeng21();
+      //////challeng22
+      function challenge22() {}
+      ////////challenge23
+
+      function challenge23() {
+        const divchalleng23 = document.querySelector(".challeng23");
+        workers.some((worker) => {
+          if (worker.active === false) {
+            return (divchalleng23.innerHTML = `
+           <p>⚠️ Warning: Some employees are inactive!</p>
+           `);
+          }
+        });
+      }
+      challenge23();
+
+      ////////challenge24
+
+      function challenge24() {
+        const divchalleng24 = document.querySelector(".challeng24");
+        workers.every((worker) => {
+          if (worker.salary > 30000) {
+            return (divchalleng24.innerHTML = `
+           <p>✓ All employees earn more than $30,000</p>
+           `);
+          }
+        });
+      }
+      challenge24();
+
+      /////////challenge25
+
+      function challenge25() {
+        const divchallenge25 = document.querySelector(".challenge25");
+        const worker = workers[0];
+        const modifieydworker = structuredClone(worker);
+        modifieydworker.salary = 75000;
+        divchallenge25.innerHTML = `
+          <p>Original salary: ${worker.salary}</p>
+
+          <p>Deep cloned & modified: ${modifieydworker.salary}</p>
+
+          <p>✓ Original unchanged!</p>
+        `;
+      }
+      challenge25()
+
+      ///////////challenge26
+
+      function challenge26() {
+        const input =document.querySelector(".inputchallenge26");
+        const divchallenge26 =document.querySelector(".divchallenge26")
+        input.addEventListener("input",()=>{
+            const search =input.value.toLowerCase()
+            const filtrerworker = workers.filter(worker => {
+              worker.name.toLowerCase().includes(inputchallenge26) ||
+              worker.role.toLowerCase().includes(inputchallenge26)
+            })
+          })
+        workers.forEach((worker)=>{
+          divchallenge26.innerHTML+=`
+          <p> ${worker.name} : ${worker.role} </p>
+          `
+        })
+        console.log(divchallenge26);
+        
+      }
+      challenge26()
+    </script>
+  </body>
+</html>
