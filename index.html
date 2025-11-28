@@ -115,11 +115,20 @@
     <hr />
     challenge25<br /><br />
     <div class="challenge25"></div>
-    <hr>
-    challenge26 <br><br>
-    
-    <input class="inputchallenge26" type="text" placeholder="Search by name or role"> <br>
+    <hr />
+    challenge26 <br /><br />
+
+    <input
+      class="inputchallenge26"
+      type="text"
+      placeholder="Search by name or role"
+    />
+    <br />
     <div class="divchallenge26"></div>
+    <hr>
+    challenge34
+    <div class="challenge34"></div> <br><br>
+    <hr>
     <script>
       const workers = [
         {
@@ -433,29 +442,46 @@
           <p>✓ Original unchanged!</p>
         `;
       }
-      challenge25()
+      challenge25();
 
       ///////////challenge26
 
       function challenge26() {
-        const input =document.querySelector(".inputchallenge26");
-        const divchallenge26 =document.querySelector(".divchallenge26")
-        input.addEventListener("input",()=>{
-            const search =input.value.toLowerCase()
-            const filtrerworker = workers.filter(worker => {
-              worker.name.toLowerCase().includes(inputchallenge26) ||
-              worker.role.toLowerCase().includes(inputchallenge26)
-            })
-          })
-        workers.forEach((worker)=>{
-          divchallenge26.innerHTML+=`
+        const input = document.querySelector(".inputchallenge26");
+        const divchallenge26 = document.querySelector(".divchallenge26");
+        input.addEventListener("input", () => {
+          const search = input.value.toLowerCase();
+          const filtrerworker = workers.filter((worker) => {
+            worker.name.toLowerCase().includes(inputchallenge26) ||
+              worker.role.toLowerCase().includes(inputchallenge26);
+          });
+        });
+        workers.forEach((worker) => {
+          divchallenge26.innerHTML += `
           <p> ${worker.name} : ${worker.role} </p>
+          `;
+        });
+        console.log(divchallenge26);
+      }
+      challenge26();
+      function challenge27() {
+
+      }
+      function challenge34() {
+        const divchallenge34=document.querySelector(".challenge34")
+        const dstrArray = []
+        workers.forEach((worker)=>{
+          dstrArray.push(worker.name,worker.city,worker.salary)
+        })
+
+        dstrArray.forEach((newWorker)=>{
+          divchallenge34.innerHTML+=`
+          <p>${newWorker}</p>
           `
         })
-        console.log(divchallenge26);
         
       }
-      challenge26()
+      challenge34()
     </script>
   </body>
 </html>
