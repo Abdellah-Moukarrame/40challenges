@@ -15,6 +15,9 @@
         font-size: 100px;
         color: #02d1ff;
       }
+      .invisible {
+        display: none;
+      }
     </style>
     challenge1 <br />
     <p class="challenge1"></p>
@@ -125,10 +128,85 @@
     />
     <br />
     <div class="divchallenge26"></div>
-    <hr>
+    <hr />
+    challenge27 <br /><br />
+    <select name="roles" id="roles">
+      <option value="All Roles">All Roles</option>
+      <option value="Manager">Manager</option>
+      <option value="Developer">Developer</option>
+      <option value="Designer">Designer</option>
+    </select>
+    <div class="manager">Alice Dupont - Manager</div>
+    <div class="dev">Bob Martin - Developer</div>
+    <div class="des">Claire Bernard - Designer</div>
+    <div class="dev">David Leroy - Developer</div>
+    <div class="manager">Eve Dubois - Manager</div>
+    <br />
+    <hr />
+    challenge28 <br /><br />
+    <table id="challenge28" border="2"></table>
+    <hr />
+    challeng30 <br /><br />
+    <div class="challenge30"></div>
+    <hr />
+    challenge31<br /><br />
+
+    <button id="save-to-localstorage" type="button">
+      click to save into locale storage
+    </button>
+    <div class="challenge31"></div>
+    <hr />
+    challenge32 <br /><br />
+    <button id="load-data" type="button">
+      click to load data from locale storage
+    </button>
+
+    <div class="challenge32"></div>
+    <hr />
+    challenge33 <br /><br />
+    <div class="challenge33"></div>
+    <hr />
     challenge34
-    <div class="challenge34"></div> <br><br>
-    <hr>
+    <div class="challenge34"></div>
+    <br /><br />
+    <hr />
+    challenge35 <br /><br />
+    <button id="challenge35" type="button">Try to modify frozen object</button>
+
+    <div class="challenge35"></div>
+    <hr />
+    challenge36 <br /><br />
+    <div class="challenge36"></div>
+    <hr />
+    challenge37 <br /><br />
+    <div class="challenge37"></div>
+    <hr />
+    challenge38 <br /><br />
+    <!-- le code html je l'ai fait avec AI -->
+    <div class="challenge38">
+      <form id="workerForm">
+        <h3>Add Worker</h3>
+
+        <!-- Name -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+        <br /><br />
+
+        <!-- Role -->
+        <label for="role">Role:</label>
+        <input type="text" id="role" name="role" required />
+        <br /><br />
+
+        <!-- Salary -->
+        <label for="salary">Salary:</label>
+        <input type="text" id="salary" name="salary" required />
+        <br /><br />
+
+        <!-- Button -->
+        <button id="btn-form" type="submit">Submit</button>
+      </form>
+    </div>
+
     <script>
       const workers = [
         {
@@ -449,39 +527,258 @@
       function challenge26() {
         const input = document.querySelector(".inputchallenge26");
         const divchallenge26 = document.querySelector(".divchallenge26");
+
+        workers.forEach((worker) => {
+          divchallenge26.innerHTML += `
+            <p>${worker.name} : ${worker.role}</p>
+          `;
+        });
         input.addEventListener("input", () => {
           const search = input.value.toLowerCase();
           const filtrerworker = workers.filter((worker) => {
-            worker.name.toLowerCase().includes(inputchallenge26) ||
-              worker.role.toLowerCase().includes(inputchallenge26);
+            return (
+              worker.name.toLowerCase().includes(search) ||
+              worker.role.toLowerCase().includes(search)
+            );
+          });
+
+          divchallenge26.innerHTML = "";
+
+          filtrerworker.forEach((worker) => {
+            divchallenge26.innerHTML += `
+                <p>${worker.name} : ${worker.role}</p>
+              `;
           });
         });
+      }
+
+      challenge26();
+
+      ////////////challenge27
+      function challenge27() {
+        const managers = document.querySelectorAll(".manager");
+        const devs = document.querySelectorAll(".dev");
+        const designers = document.querySelectorAll(".des");
+        const select = document.querySelector("#roles");
+        select.addEventListener("change", () => {
+          devs.forEach((dev) => {
+            dev.classList.remove("invisible");
+          });
+          designers.forEach((des) => {
+            des.classList.remove("invisible");
+          });
+          managers.forEach((manager) => {
+            manager.classList.remove("invisible");
+          });
+
+          if (select.value == "Manager") {
+            devs.forEach((dev) => {
+              dev.classList.add("invisible");
+            });
+            designers.forEach((des) => {
+              des.classList.add("invisible");
+            });
+          } else if (select.value == "Designer") {
+            managers.forEach((manager) => {
+              manager.classList.add("invisible");
+            });
+            devs.forEach((dev) => {
+              dev.classList.add("invisible");
+            });
+          } else if (select.value == "Developer") {
+            managers.forEach((manager) => {
+              manager.classList.add("invisible");
+            });
+            designers.forEach((des) => {
+              des.classList.add("invisible");
+            });
+          }
+        });
+        console.log(devs);
+      }
+      challenge27();
+      //////////////challenge28
+      function challenge28() {
+        const tablechallenge28 = document.querySelector("#challenge28");
         workers.forEach((worker) => {
-          divchallenge26.innerHTML += `
-          <p> ${worker.name} : ${worker.role} </p>
+          console.log(worker.id);
+
+          tablechallenge28.innerHTML = `
+          <tr>
+            <th>${Object.keys(worker)[0]}</th>
+            <th>${Object.keys(worker)[1]}</th>
+            <th>${Object.keys(worker)[2]}</th>
+            <th>${Object.keys(worker)[3]}</th>
+            <th>${Object.keys(worker)[4]}</th>
+          </tr>
+          
           `;
         });
-        console.log(divchallenge26);
+        workers.forEach((worker) => {
+          tablechallenge28.insertAdjacentHTML(
+            "beforeend",
+            `
+          <tr>
+            <td>${worker.id}</td>
+            <td>${worker.name}</td>
+            <td>${worker.role}</td>
+            <td>${worker.city}</td>
+            <td>${worker.salary}</td>
+          </tr>`
+          );
+        });
       }
-      challenge26();
-      function challenge27() {
+      challenge28();
+      /////////////challenge29
+      function challenge29() {}
+      //////////////challenge30
+      function challenge30() {
+        const newhires = [
+          {
+            id: 6,
+            name: "Frank Hardy",
+            role: "Analyst",
+            city: "Paris",
+            salary: 50000,
+            active: true,
+            hireDate: "2023-09-10",
+          },
+          {
+            id: 7,
+            name: "Grace Wilson",
+            role: "HR",
+            city: "Lyon",
+            salary: 47000,
+            active: true,
+            hireDate: "2024-01-12",
+          },
+        ];
+        const divchallenge30 = document.querySelector(".challenge30");
+        const allworkers = workers.concat(newhires);
+        allworkers.forEach((worker) => {
+          divchallenge30.innerHTML += `
+          <p>${worker.name}</p>
+          `;
+        });
+      }
+      challenge30();
+      ///////// challenge31
+      function challenge31() {
+        const btn = document.querySelector("#save-to-localstorage");
+        const divchallenge31 = document.querySelector(".challenge31");
+        btn.addEventListener("click", () => {
+          localStorage.setItem("worker", JSON.stringify(workers));
+        });
+        if ("worker" in localStorage) {
+          return (divchallenge31.innerHTML = `
+            <p>BIEN ENREGISTRER</p>
+          `);
+        }
+      }
+      challenge31();
 
+      ///////////challenge32
+      function challenge32() {
+        const workersLC = JSON.parse(localStorage.getItem("worker"));
+        const divchallenge32 = document.querySelector(".challenge32");
+        const btndataload = document.querySelector("#load-data");
+        btndataload.addEventListener("click", () => {
+          workersLC.forEach((workerLC) => {
+            divchallenge32.innerHTML += `
+              <p>${workerLC.name}</p>
+          `;
+          });
+        });
       }
+      challenge32();
+      ////////////challeng33
+      function challeng33() {
+        const divchallenge33 = document.querySelector(".challenge33");
+        divchallenge33.innerHTML = workers.reduce((acc, worker) => {
+          return acc + `<p>${worker.name}</p>`;
+        }, "");
+      }
+      challeng33();
+      ////////challenge34
       function challenge34() {
-        const divchallenge34=document.querySelector(".challenge34")
-        const dstrArray = []
-        workers.forEach((worker)=>{
-          dstrArray.push(worker.name,worker.city,worker.salary)
-        })
+        const divchallenge34 = document.querySelector(".challenge34");
+        const dstrArray = [];
+        workers.forEach((worker) => {
+          dstrArray.push(worker.name, worker.city, worker.salary);
+        });
 
-        dstrArray.forEach((newWorker)=>{
-          divchallenge34.innerHTML+=`
+        dstrArray.forEach((newWorker) => {
+          divchallenge34.innerHTML += `
           <p>${newWorker}</p>
-          `
-        })
-        
+          `;
+        });
       }
-      challenge34()
+      challenge34();
+      ///////////challenge35
+      function challenge35() {
+        const divchallenge35 = document.querySelector(".challenge35");
+        const btnchallenge35 = document.querySelector("#challenge35");
+        const aliceworker = workers[0];
+        btnchallenge35.addEventListener("click", () => {
+          Object.freeze(aliceworker);
+          divchallenge35.innerHTML = `
+            <p>Error: Cannot modify frozen object</p> 
+          `;
+          aliceworker.name = "simosta";
+          aliceworker.role = "lmalik";
+          aliceworker.city = "rbat";
+          console.log(aliceworker);
+        });
+      }
+      challenge35();
+
+      /////////challenge36
+      function challenge36() {
+        const divchallenge36 = document.querySelector(".challenge36");
+        const cities = [...new Set(workers.map((worker) => worker.city))];
+        console.log(cities);
+
+        divchallenge36.innerHTML = cities.reduce((acc, city) => {
+          return acc + `<p>${city}</p>`;
+        }, "");
+      }
+      challenge36();
+      ///////////challenge37
+      function challenge37() {
+        const divchallenge37 = document.querySelector(".challenge37");
+        const hiredafter = new Date("2024-01-01");
+        workers.forEach((worker) => {
+          if (hiredafter < new Date(worker.hireDate)) {
+            divchallenge37.innerHTML = `
+            <p>${worker.name}- Hired: ${worker.hireDate}</p>
+          `;
+          }
+        });
+      }
+      challenge37();
+      //////////challenge38
+      function challenge38() {
+        const workerForm = document.querySelector("#workerForm");
+        const salaryRegex = /^\d+(\.\d{1,2})?$/;
+        workerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const salary = document.querySelector("#salary").value;
+          if (!salaryRegex.test(salary)) {
+            return alert("salaire invalid");
+          } else {
+            workerForm.reset();
+            return alert("✓ Valid form submission!");
+          }
+        });
+      }
+      challenge38();
+
+      //////////challenge39
+      function challenge39() {
+        const Mutationarray = workers.toSpliced(2, 1);
+        console.log("challenge39", Mutationarray);
+      }
+      challenge39();
     </script>
   </body>
 </html>
